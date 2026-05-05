@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zenex Campaign Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">WHMCS Campaign Monitor</p>
+          <h1>Hosting-only coupon sales and 40% commission tracking</h1>
+          <p class="lead">
+            This dashboard reads WHMCS invoice, order, transaction, and refund data every minute and
+            shows only eligible hosting revenue per coupon code.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <div class="action-row">
+            <button id="syncButton">Run sync now</button>
+            <a id="exportCsvButton" class="secondary-button" href="/api/sales/export.csv">Export CSV</a>
+          </div>
+          <span id="syncStatus" class="status-pill">Loading</span>
+        </div>
+      </section>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Coupon Sales</h2>
+          <p>Refunded services reduce the coupon commission automatically.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>order_id</th>
+                <th>invoice_number</th>
+                <th>customer_name</th>
+                <th>client_email</th>
+                <th>coupon_code</th>
+                <th>incoming-date</th>
+                <th>total_amount</th>
+                <th>stripe_fee</th>
+                <th>refund_amount</th>
+                <th>commission_amount</th>
+                <th>description</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
